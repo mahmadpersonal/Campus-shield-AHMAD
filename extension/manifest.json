@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "CampusShield",
+  "version": "0.1.0",
+  "description": "Check campus links before opening them and review the reasons behind each result.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "contextMenus", "scripting", "sidePanel", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "side_panel": {"default_path": "panel.html"},
+  "action": {
+    "default_title": "CampusShield",
+    "default_popup": "popup.html",
+    "default_icon": {"16":"icons/16.png","32":"icons/32.png"}
+  },
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}
+}

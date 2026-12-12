@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {"api/campus.js":{"maxDuration":20}},
+  "rewrites": [
+    {"source":"/scans/:id", "destination":"/index.html"},
+    {"source":"/scan", "destination":"/index.html"},
+    {"source":"/history", "destination":"/index.html"},
+    {"source":"/reports", "destination":"/index.html"},
+    {"source":"/portals", "destination":"/index.html"},
+    {"source":"/extension", "destination":"/index.html"},
+    {"source":"/settings", "destination":"/index.html"},
+    {"source":"/help", "destination":"/index.html"},
+    {"source":"/review", "destination":"/index.html"},
+    {"source":"/review/:path*", "destination":"/index.html"}
+  ],
+  "headers": [
+    {"source":"/(.*)", "headers":[
+      {"key":"Referrer-Policy","value":"no-referrer"},
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"X-Frame-Options","value":"DENY"}
+    ]}
+  ]
+}
